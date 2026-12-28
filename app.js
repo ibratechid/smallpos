@@ -231,7 +231,8 @@ const store=daftar?af.store.value.trim():'';busy=true;$('#ae').textContent='';
 try{const c=await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider());
 if(store&&c.additionalUserInfo?.isNewUser){await c.user.updateProfile({displayName:store});open_(c.user.uid,store)}else enter(c.user)}
 catch(x){$('#ae').textContent=ERR[x.code]||'Could not continue: '+x.message}busy=false};
-if(online)firebase.auth().onAuthStateChanged(u=>{if(u&&!busy&&!uid)enter(u)});
+if(!online)$('#auth').classList.remove('checking');
+if(online)firebase.auth().onAuthStateChanged(u=>{$('#auth').classList.remove('checking');if(u&&!busy&&!uid)enter(u)});
 else{let u;try{u=JSON.parse(localStorage.getItem(LOCAL));if(u&&sessionStorage.getItem('in'))open_('local',u.store);else if(!u)mode(true)}catch(e){}}
 // Cloud data: stores/{uid}/data/{0,1,2...} (split because a document is limited to 1 MB)
 let db=null,col=null,ready=false,sent='',parts=0,stop=null;
