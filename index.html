@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://www.gstatic.com; connect-src 'self' https://*.googleapis.com; frame-src https://point-of-sales-for-business.firebaseapp.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Mini POS</title>
+<meta name="claude:search" content="Mini POS, a point of sale and business manager for small stores: sales, purchases, stock, costing and profit and loss. White and green design.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<nav></nav><header id="bar">Mini POS</header><button id="more" type="button" aria-label="More menu" aria-controls="side" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div id="shade"></div><div id="pop" aria-label="Purchases submenu"></div><aside id="side" aria-label="More menu"></aside><main></main><div id="toast" role="status"></div>
+
+<div id="auth"><div class="box"><div class="head"><span id="logo"><svg viewBox="0 0 200 180" role="img" aria-label="From a paper notebook to a digital point of sale">
+<circle cx="100" cy="78" r="72" class="bg"/>
+<g class="manual"><rect x="52" y="30" width="96" height="100" rx="8" class="paper"/><path d="M70 30v100" class="red"/>
+<path class="ink" d="M80 52q8-7 14 0t14 0 14 0 12 0M80 70q10 6 18 0t20 2M80 88q7-6 15 0t15 0 20-1M80 106h30"/>
+<path d="M128 122l30-38 11 9-30 38-14 5z" class="pencil"/><text x="100" y="170">Manual</text></g>
+<g class="digital"><rect x="62" y="14" width="76" height="132" rx="14" class="phone"/><rect x="69" y="26" width="62" height="106" rx="5" class="screen"/>
+<rect x="76" y="34" width="48" height="20" rx="5" class="mint"/><path d="M82 44h24" class="ink"/>
+<rect x="78" y="86" width="10" height="24" rx="2" class="bar"/><rect x="95" y="74" width="10" height="36" rx="2" class="bar b2"/><rect x="112" y="62" width="10" height="48" rx="2" class="bar b3"/>
+<rect x="78" y="116" width="44" height="10" rx="5" class="pay"/>
+<g class="ok"><circle cx="142" cy="34" r="15" class="pay"/><path d="M135 34l5 5 9-10" class="tick"/></g><text x="100" y="170">Digital</text></g></svg></span><b>Mini POS</b><span>From manual notes to digital sales</span></div><form><h2 id="at"></h2><small id="am"></small>
+<label id="ls">Store name<input name="store" maxlength="40" autocomplete="organization"></label>
+<label>Email<input name="email" type="email" required autocomplete="email"></label>
+<label>Password<input name="pass" type="password" minlength="6" required></label>
+<span role="alert" id="ae"></span><button class="main" id="ab"></button><button type="button" id="gg"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="" width="18" height="18">Continue with Google</button><button type="button" id="as"></button><button type="button" id="af">Forgot password?</button></form>
+<form id="sf" hidden><h2>Name your store</h2><label>Store name<input name="toko" maxlength="40" required></label><span role="alert" id="se"></span><button class="main">Save and continue</button></form></div></div>
+<div id="tour" hidden role="dialog" aria-label="Menu tour"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<div id="load" hidden role="status"><p></p><button type="button" data-akun="out">Log out</button></div>
+
+
+
+
+<div id="user" hidden><button type="button" id="ub" aria-label="Account" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0"/></svg></button>
+<div id="um" hidden><b id="un"></b><small id="ue"></small><button type="button" data-akun="tour">Menu tour</button><button type="button" data-akun="out">Log out</button></div></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>
