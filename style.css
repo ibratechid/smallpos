@@ -249,3 +249,7 @@ nav .akunbar{display:none}
 @keyframes grow{0%,48%{transform:scaleY(.1)}64%,100%{transform:scaleY(1)}}
 @keyframes pop{0%,62%{transform:scale(0)}70%{transform:scale(1.2)}76%,100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){#logo *{animation:none!important}#logo .manual{display:none}}
+
+/* layar tunggu saat sesi login dicek */
+#auth.checking .box{visibility:hidden}
+#auth.checking::after{content:"Loading…";position:fixed;inset:0;display:grid;place-items:center;color:#248a5c;font:600 16px Poppins,system-ui,sans-serif}
